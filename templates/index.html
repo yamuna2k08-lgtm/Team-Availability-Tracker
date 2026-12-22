@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Team Availability Tracker</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<h1>👥 Team Availability Tracker</h1>
+
+<div>
+<a href="/?status=All"><button>All</button></a>
+<a href="/?status=Available"><button>Available</button></a>
+<a href="/?status=Busy"><button>Busy</button></a>
+<a href="/?status=In a Meeting"><button>In a Meeting</button></a>
+<a href="/?status=Offline"><button>Offline</button></a>
+</div>
+<p>Showing: <b>{{ filter_status }}</b></p>
+
+{% for m in team %}
+<div class="card">
+<h3>{{ m.name }}</h3>
+<p>{{ m.role }}</p>
+<span class="badge {{ m.status | lower | replace(' ', '-') }}">{{ m.status }}</span>
+<form action="/update" method="POST" style="margin-top:10px;">
+<input type="hidden" name="name" value="{{ m.name }}">
+<select name="status">
+<option>Available</option>
+<option>Busy</option>
+<option>In a Meeting</option>
+<option>Offline</option>
+</select>
+<button type="submit">Update</button>
+</form>
+</div>
+{% endfor %}
+
+<h2>Add New Member</h2>
+<form action="/add" method="POST" class="add-form">
+<input type="text" name="new_name" placeholder="Name" required>
+<input type="text" name="new_role" placeholder="Role" required>
+<select name="new_status">
+<option>Available</option>
+<option>Busy</option>
+<option>In a Meeting</option>
+<option>Offline</option>
+</select>
+<button type="submit">Add Member</button>
+</form>
+
+</body>
+</html>
